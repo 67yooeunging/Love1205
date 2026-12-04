@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쭈니에게 보내는 1주년 편지 🎄💌</title>
+  <meta property="og:title" content="쭈니에게 비밀 편지가 도착했어요 💌">
+  <meta property="og:description" content="우리의 1주년을 기념하며 ❤️">
+  <style>
+    @import url('https://googleapis.com');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Gowun Dodum', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 100%);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      overflow: hidden; padding: 20px;
+    }
+    .music-btn {
+      position: fixed; top: 20px; right: 20px; background: white; border: 2px solid #ffb3c1;
+      color: #ff4d6d; padding: 8px 14px; border-radius: 20px; font-size: 0.9rem;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(255, 77, 109, 0.15); z-index: 50;
+      display: none; align-items: center; gap: 6px;
+    }
+    .lock-screen {
+      background: white; padding: 40px 30px; border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 117, 143, 0.15); text-align: center;
+      width: 100%; max-width: 360px; transition: opacity 0.5s ease; z-index: 5;
+    }
+    .lock-screen h2 { color: #ff4d6d; margin-bottom: 10px; font-size: 1.4rem; }
+    .lock-screen p { color: #666; font-size: 0.95rem; margin-bottom: 20px; }
+    .pw-input {
+      width: 100%; padding: 12px; font-size: 1.2rem; text-align: center; letter-spacing: 5px;
+      border: 2px solid #ffb3c1; border-radius: 10px; outline: none; margin-bottom: 15px;
+    }
+    .btn {
+      width: 100%; padding: 12px; background-color: #ff4d6d; color: white; border: none;
+      border-radius: 10px; font-size: 1rem; cursor: pointer;
+    }
+    .error-msg { color: #e63946; font-size: 0.85rem; margin-top: 10px; height: 20px; }
+    .envelope-wrapper { display: none; flex-direction: column; align-items: center; cursor: pointer; z-index: 5; }
+    .guide-text { color: #ff4d6d; margin-bottom: 20px; font-size: 1.1rem; animation: bounce 1.5s infinite; }
+    .envelope {
+      position: relative; width: 300px; height: 200px; background: #ff758f;
+      border-radius: 0 0 15px 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .flap {
+      position: absolute; top: 0; left: 0; width: 0; height: 0;
+      border-left: 150px solid transparent; border-right: 150px solid transparent;
+      border-top: 110px solid #ff4d6d; transform-origin: top; transition: transform 0.6s ease; z-index: 3;
+    }
+    .pocket {
+      position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+      border-left: 150px solid #ff8fa3; border-right: 150px solid #ff8fa3;
+      border-bottom: 100px solid #ffb3c1; border-top: 100px solid transparent;
+      border-radius: 0 0 15px 15px; z-index: 2;
+    }
+    .heart-seal { position: absolute; top: 85px; left: 50%; transform: translateX(-50%); font-size: 2rem; z-index: 4; transition: opacity 0.3s; }
+    .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope.open .heart-seal { opacity: 0; }
+    .letter-paper {
+      display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+      width: 90%; max-width: 420px; max-height: 85vh; background: #fffdf9; padding: 30px 24px;
+      border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); z-index: 10;
+      overflow-y: auto; opacity: 0; transition: all 0.6s ease; border: 1px solid #ffe5ec;
+    }
+    .letter-paper.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .letter-header { text-align: right; color: #888; font-size: 0.9rem; margin-bottom: 18px; }
+    .letter-content { color: #333; line-height: 1.85; font-size: 1.12rem; white-space: pre-line; min-height: 120px; word-break: keep-all; }
+    .letter-footer { margin-top: 20px; text-align: right; font-weight: bold; color: #ff4d6d; opacity: 0; transition: opacity 1s ease; }
+    .photo-frame {
+      margin-top: 25px; background: #ffffff; padding: 12px 12px 22px 12px; border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); border: 1px solid #f1f1f1; text-align: center;
+      opacity: 0; transform: translateY(15px); transition: all 1s ease;
+    }
+    .photo-frame.show { opacity: 1; transform: translateY(0); }
+    .photo-frame img { width: 100%; height: auto; border-radius: 4px; display: block; }
+    .photo-caption { margin-top: 12px; color: #666; font-size: 0.9rem; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .floating-particle {
+      position: fixed; bottom: -20px; font-size: 1.5rem; animation: floatUp 4.5s linear forwards;
+      pointer-events: none; z-index: 20;
+    }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100vh) scale(1.4); opacity: 0; } }
+  </style>
+</head>
+<body>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <span id="musicIcon">🎵</span>
+    <span id="musicText">캐롤 재생 중</span>
+  </button>
+
+  <div class="lock-screen" id="lockScreen">
+    <h2>🎄 비밀 편지가 도착했어요</h2>
+    <p>힌트: 우리의 특별한 날 (4자리)</p>
+    <input type="password" inputmode="numeric" id="pwInput" class="pw-input" maxlength="4" placeholder="••••">
+    <button class="btn" id="openBtn" onclick="checkPassword()">편지 열기</button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+    <div class="guide-text">봉투를 터치해서 열어보세요 💌</div>
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="pocket"></div>
+      <div class="heart-seal">❤️</div>
+    </div>
+  </div>
+
+  <div class="letter-paper" id="letterPaper">
+    <div class="letter-header">To. 사랑하는 쭈니에게 🎄</div>
+    <div class="letter-content" id="letterContent"></div>
+    <div class="letter-footer" id="letterFooter">우리의 1주년을 축하해 ❤️</div>
+
+    <div class="photo-frame" id="photoFrame">
+      <img id="couplePhoto" src="https://ibb.co" alt="우리의 추억">
+      <div class="photo-caption">2025.12.05 ~ 2026.12.05 우리의 365일 💕</div>
+    </div>
+  </div>
+
+  <script>
+    var PASSWORD = "1205";
+    var LETTER_TEXT = "쭈니야 우리 벌써 1주년이야!!\n\n우리가 만난지 1년이나!!\n\n앞으로도 내가 잘할께 사랑행❤️";
+
+    var audioCtx = null;
+    var isPlaying = false;
+    var melodyTimer = null;
+    var noteIndex = 0;
+
+    var NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+    var CAROL_MELODY = [
+      ['D4', 0.4], ['G4', 0.4], ['G4', 0.2], ['A4', 0.2], ['G4', 0.2], ['F4', 0.2],
+      ['E4', 0.4], ['E4', 0.4], ['E4', 0.4],
+      ['A4', 0.4], ['A4', 0.2], ['B4', 0.2], ['A4', 0.2], ['G4', 0.2],
+      ['F4', 0.4], ['D4', 0.4], ['D4', 0.4],
+      ['B4', 0.4], ['B4', 0.2], ['C5', 0.2], ['B4', 0.2], ['A4', 0.2],
+      ['G4', 0.4], ['E4', 0.4], ['D4', 0.2], ['D4', 0.2],
+      ['E4', 0.4], ['A4', 0.4], ['F4', 0.4],
+      ['G4', 0.8], [null, 0.4]
+    ];
+
+    function playBellTone(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+      var now = audioCtx.currentTime;
+      var osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
+      var gain = audioCtx.createGain(), subGain = audioCtx.createGain();
+      osc1.type = 'sine'; osc1.frequency.setValueAtTime(freq, now);
+      osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2, now);
+      subGain.gain.setValueAtTime(0.15, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+      osc1.connect(gain); osc2.connect(subGain); subGain.connect(gain); gain.connect(audioCtx.destination);
+      osc1.start(now); osc2.start(now);
+      osc1.stop(now + duration + 0.65); osc2.stop(now + duration + 0.65);
+    }
+
+    function playNextNote() {
+      if (!isPlaying) return;
+      var item = CAROL_MELODY[noteIndex];
+      if (item[0] && NOTES[item[0]]) playBellTone(NOTES[item[0]], item[1]);
+      noteIndex = (noteIndex + 1) % CAROL_MELODY.length;
+      melodyTimer = setTimeout(playNextNote, item[1] * 1000);
+    }
+
+    function startChristmasMusic() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (!isPlaying) {
+          isPlaying = true;
+          document.getElementById('musicBtn').style.display = 'flex';
+          updateMusicButtonUI();
+          playNextNote();
+        }
+      } catch (e) {}
+    }
+
+    function toggleMusic() {
+      if (isPlaying) { isPlaying = false; clearTimeout(melodyTimer); }
+      else { isPlaying = true; if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); playNextNote(); }
+      updateMusicButtonUI();
+    }
+
+    function updateMusicButtonUI() {
+      document.getElementById('musicIcon').textContent = isPlaying ? '🎵' : '🔇';
+      document.getElementById('musicText').textContent = isPlaying ? '캐롤 재생 중' : '음악 꺼짐';
+    }
+
+    var pwInput = document.getElementById('pwInput');
+    pwInput.addEventListener('keypress', function(e) { if (e.key === 'Enter') checkPassword(); });
+
+    function checkPassword() {
+      var val = pwInput.value.trim();
+      if (val === PASSWORD) {
+        startChristmasMusic();
+        var lockScreen = document.getElementById('lockScreen');
+        lockScreen.style.opacity = '0';
+        setTimeout(function() {
+          lockScreen.style.display = 'none';
+          document.getElementById('envelopeWrapper').style.display = 'flex';
+        }, 500);
+      } else {
+        document.getElementById('errorMsg').textContent = '비밀번호가 틀렸어요! 다시 생각해보세요 🤔';
+        pwInput.value = '';
+        pwInput.focus();
+      }
+    }
+
+    var isOpened = false;
+    function openEnvelope() {
+      if (isOpened) return;
+코드를 사용할 때는 주의가 필요합니다.
+isOpened = true;
+document.getElementById('envelope').classList.add('open');
+setTimeout(function() {
+var paper = document.getElementById('letterPaper');
+paper.style.display = 'block';
+setTimeout(function() { paper.classList.add('show'); typeWriter(LETTER_TEXT, 0); }, 50);
+}, 700);
+}
+function typeWriter(text, index) {
+var contentEl = document.getElementById('letterContent');
+if (index < text.length) {
+contentEl.textContent += text.charAt(index);
+setTimeout(function() { typeWriter(text, index + 1); }, text.charAt(index) === '\n' ? 250 : 65);
+} else {
+document.getElementById('letterFooter').style.opacity = '1';
+setTimeout(function() {
+document.getElementById('photoFrame').classList.add('show');
+var paper = document.getElementById('letterPaper');
+paper.scrollTo({ top: paper.scrollHeight, behavior: 'smooth' });
+}, 400);
+launchParticles();
+}
+}
+function launchParticles() {
+var items = ['❤️', '💖', '❄️', '🎄', '✨', '💕'];
+for (var i = 0; i < 30; i++) {
+(function(idx) {
+setTimeout(function() {
+var el = document.createElement('div');
+el.className = 'floating-particle';
+el.textContent = items[Math.floor(Math.random() * items.length)];
+el.style.left = Math.random() * 100 + 'vw';
+el.style.animationDuration = (Math.random() * 2 + 3.5) + 's';
+document.body.appendChild(el);
+setTimeout(function() { el.remove(); }, 5500);
+}, idx * 140);
+})(i);
+}
+}
